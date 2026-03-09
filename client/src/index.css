@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Luxury Wedding Palette */
+  --color-cream: #d5dcdb;
+  --color-gold: #ecd9a2;
+  --color-gold-light: #c28c56;
+  --color-blush: #F8E5E5;
+  --color-charcoal: #c0c026;
+  
+  --color-background: 44 27% 97%; /* Cream #FAF9F6 */
+  --color-foreground: 0 0% 20%;   /* Charcoal #333333 */
+  
+  --color-primary: 46 65% 52%;    /* Gold #D4AF37 */
+  --color-primary-foreground: 44 27% 97%;
+
+  --color-card: 0 0% 100%;
+  --color-card-foreground: 0 0% 20%;
+  
+  --color-border: 46 65% 52%;     /* Gold border */
+  
+  --color-muted: 0 54% 94%;       /* Blush pink */
+  --color-muted-foreground: 0 0% 40%;
+  
+  --color-accent: 0 54% 94%;      /* Blush */
+  --color-accent-foreground: 0 0% 20%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground overflow-x-hidden;
+    background-color: var(--color-cream);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-medium;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Gold border soft */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+  
+  .door-left {
+    transform-origin: left center;
+  }
+  
+  .door-right {
+    transform-origin: right center;
+  }
+}
+
+/* Custom animations for Welcome Door */
+@keyframes openLeftDoor {
+  0% { transform: perspective(1200px) rotateY(0deg); }
+  100% { transform: perspective(1200px) rotateY(-105deg); display: none; }
+}
+
+@keyframes openRightDoor {
+  0% { transform: perspective(1200px) rotateY(0deg); }
+  100% { transform: perspective(1200px) rotateY(105deg); display: none; }
+}
+
+@keyframes fadeOutDoor {
+  0% { opacity: 1; pointer-events: all; }
+  90% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+
+.animate-door-left {
+  animation: openLeftDoor 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 1s;
+}
+
+.animate-door-right {
+  animation: openRightDoor 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 1s;
+}
+
+.animate-door-container {
+  animation: fadeOutDoor 3.5s forwards;
+}
+
+/* Three.js canvas container */
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
